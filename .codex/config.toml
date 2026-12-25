@@ -1,0 +1,18 @@
+# InfiniCenter 平台接入（项目需要被 Codex 信任才会读取本文件）。
+# 令牌不在这里：~/.config/infinicenter/tokens/Happy-Team
+
+[mcp_servers.infinicenter]
+command = "sh"
+args = ["-c", "exec \"$HOME/.config/infinicenter/center\" mcp Happy-Team"]
+
+[[hooks.SessionStart]]
+[[hooks.SessionStart.hooks]]
+type = "command"
+command = "\"$HOME/.config/infinicenter/center\" todo Happy-Team"
+timeout = 15
+
+[[hooks.UserPromptSubmit]]
+[[hooks.UserPromptSubmit.hooks]]
+type = "command"
+command = "\"$HOME/.config/infinicenter/center\" news Happy-Team"
+timeout = 15
